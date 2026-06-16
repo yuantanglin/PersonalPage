@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                         "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            width: 400px;
+            max-width: 90vw;
+            text-align: center;
+        }
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #07C160, #06AD56);
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .login-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        .login-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 32px;
+        }
+        .wechat-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #07C160, #06AD56);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(7, 193, 96, 0.3);
+        }
+        .wechat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(7, 193, 96, 0.4);
+        }
+        .wechat-btn:active {
+            transform: translateY(0);
+        }
+        .wechat-icon {
+            width: 28px;
+            height: 28px;
+            display: inline-block;
+            position: relative;
+        }
+        /* Simple WeChat icon using CSS */
+        .wechat-icon::before {
+            content: "💬";
+            font-size: 24px;
+            line-height: 28px;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 32px 0 24px;
+            color: #ccc;
+            font-size: 13px;
+        }
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #eee;
+        }
+        .divider span {
+            margin: 0 16px;
+        }
+        .info-text {
+            font-size: 12px;
+            color: #bbb;
+            line-height: 1.8;
+        }
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #856404;
+            text-align: left;
+        }
+        .logout-msg {
+            background: #d1e7dd;
+            border: 1px solid #a3cfbb;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #0f5132;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">🔐</div>
+        <h1 class="login-title">欢迎登录</h1>
+        <p class="login-subtitle">使用微信扫码快速登录</p>
+
+        <div th:if="${param.logout}" class="logout-msg">
+            您已成功退出登录。
+        </div>
+
+        <div class="alert" th:if="${param.error}">
+            ⚠️ 登录失败，请重试。如果问题持续，请联系管理员。
+        </div>
+
+        <a class="wechat-btn" href="/oauth2/authorization/wechat">
+            <span class="wechat-icon"></span>
+            微信扫码登录
+        </a>
+
+        <div class="divider">
+            <span>注意事项</span>
+        </div>
+        <div class="info-text">
+            登录即表示您同意服务条款和隐私政策<br>
+            需要微信开放平台已注册的应用凭证<br>
+            <code>WECHAT_APP_ID</code> / <code>WECHAT_APP_SECRET</code>
+        </div>
+    </div>
+</body>
+</html>
